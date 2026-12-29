@@ -1,0 +1,4 @@
+sku,offer,unit,currency,requested,units_per_case,min_cases,case_step,from_cases,case_price,delivery_fee,free_at_subtotal,max_cases
+C-88,River,each,USD,52,10,1,1,1,12.00,30,96,
+C-88,River,each,USD,52,10,1,1,9,10.75,30,96,
+C-88,Brook,each,USD,52,10,1,1,1,16.35,0,,7

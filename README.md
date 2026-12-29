@@ -6,6 +6,12 @@ Which supplier is cheaper when one ships in cases of 24 and the other in cases o
 
 ![Two fictional offers for 100 units. Harbor charges six dollars per unit and ships 120 for 720 dollars. Pier charges 6.72 each and ships exactly 100 for 672 dollars.](docs/order-comparison.svg)
 
+## Try it without installing Python
+
+[Open Case Breaks](https://kanokeine.github.io/supplier-quote-skills/) · [Download the offline version](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/cases-v1.0.0) · [Example and source](case-breaks/README.md)
+
+Enter two quotes or open a CSV. The chart shows the smallest surplus that makes the next saving possible. Select **MUG-02** and switch between four and sixteen spare units. To reproduce the three-row cost export below, select **Examples**, **Unlimited space** and the **Pier** offer. Everything runs locally in English or Simplified Chinese.
+
 ## Start from a store export
 
 Use **[Store Catalog Prep](catalog-prep/README.md)** to check a Shopify or WooCommerce product CSV before comparing quotes. It holds ambiguous SKUs and costs and skips image-only or variable-parent rows. The offline HTML and Node.js CLI work independently of the skill. [Download the converter](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/catalog-v1.0.0) · [Try the example](catalog-prep/examples/shopify-products.csv)

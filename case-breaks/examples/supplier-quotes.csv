@@ -1,0 +1,8 @@
+sku,offer,unit,currency,requested,units_per_case,min_cases,case_step,from_cases,case_price,delivery_fee,free_at_subtotal,max_cases
+0018,Harbor,each,USD,100,24,1,1,1,144.00,0,,
+0018,Pier,each,USD,100,10,1,1,1,67.20,0,,
+MUG-02,Harbor,each,USD,44,12,1,1,1,130.00,0,,
+MUG-02,Pier,each,USD,44,6,3,2,1,56.00,70.00,500.00,14
+MUG-02,Pier,each,USD,44,6,3,2,10,50.40,70.00,500.00,14
+BAG-19,Harbor,each,USD,97,10,1,1,1,118.00,0,,
+BAG-19,Pier,each,USD,97,8,2,3,1,89.60,0,,

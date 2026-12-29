@@ -4,6 +4,12 @@
 
 [下载离线包](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/v1.0.0) · [报价示例](../examples/supplier-quotes.csv) · [字段与计算说明](../skills/compare-supplier-quotes/references/quotes.md)
 
+## 在浏览器里直接试算
+
+[打开 Case Breaks 中文版](https://kanokeine.github.io/supplier-quote-skills/#zh) · [下载离线版](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/cases-v1.0.0) · [操作示例和源码](https://github.com/KanoKeine/supplier-quote-skills/tree/main/case-breaks)
+
+可手填两家供应商的报价，也可用示例 CSV 批量比较。切换 MUG-02 的多买上限，观察从 4 件提高至 16 件时运费和总价如何变化。选择「示例」「库位不限」和 Pier，可导出与下文一致的三个单件成本。所有报价均在本地处理。
+
 ## 先整理网店商品表
 
 可用 [Store Catalog Prep 免费整理工具](../catalog-prep/docs/zh-CN.md) 检查 Shopify 或 WooCommerce 导出表。先识别缺失成本、重复编号和促销价，再导出能与供应商报价对照的五列表。[下载离线工具](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/catalog-v1.0.0)
