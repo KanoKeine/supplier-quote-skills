@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare Supplier Quotes"
+  short_description: "Compare delivered cost, order minimums and surplus units"
+  default_prompt: "Use $compare-supplier-quotes to compare these supplier quotes for my target quantity and explain which case sizes change the result."
