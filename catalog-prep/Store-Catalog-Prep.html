@@ -1,0 +1,546 @@
+<!doctype html><!--
+MIT License
+
+Copyright (c) 2026 Kanokeine Tools
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d9VpcQjJzxv8HG0nQBJONUF04WQ1a04bOktdcc4DHlc='; style-src 'sha256-cUni66T3XyUJ3KtQ2e48H6rwmwKmHS6+fe1USOzg7hw='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Store Catalog Prep · Kanokeine Tools</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182637;--stone:#536477;--edge:#d7dfdf;--green:#0b6750;--blue:#204d72;--paper:#f3f6f3;--pale:#e1f0e7}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.nav,.top,.cluster,.source,.check{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav,.top{justify-content:space-between}
+.nav{padding:15px 0}
+.brand{font-size:18px;font-weight:780;letter-spacing:-.35px}
+.icon{display:inline-block;background:var(--ink);color:#e6f997;border-radius:8px;padding:0 9px;line-height:34px;margin-right:7px}
+button,input,select,.btn{min-height:44px;font:inherit;color:var(--ink);font-size:15px;line-height:1.4;background:white;border:1px solid #aab8bc;border-radius:8px;padding:10px 14px;max-width:100%}
+button,.btn{cursor:pointer;font-weight:650;text-decoration:none}
+button:hover,.btn:hover{background:#eaf1ee;border-color:var(--green)}
+button:disabled{cursor:default;opacity:.48}
+button.primary,.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#064f3c}
+:focus-visible,.cluster:has(#file:focus-visible) .btn{outline:3px solid #b6781e;outline-offset:3px}
+#lang{min-height:34px;padding:6px 12px;margin-left:12px}
+.minor,.micro,footer,.pages,#profile{font-size:14px;color:var(--stone)}
+.intro{padding:38px 0 26px}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--green);font-weight:750}
+h1{font-size:clamp(35px,4.5vw,60px);letter-spacing:-.042em;line-height:1.07;margin:11px 0 15px}
+p{margin:10px 0 15px;overflow-wrap:anywhere}
+.intro p{font-size:18px;color:var(--stone);max-width:860px;margin-bottom:0}
+h2{font-size:21px;letter-spacing:-.025em;margin:0;line-height:1.35}
+.card,.next{border:1px solid var(--edge);border-radius:17px;background:white;padding:25px 28px;margin-bottom:18px}
+.cluster{gap:8px}
+.upload{position:absolute;width:1px;height:1px;padding:0;border:none;min-height:0;clip-path:inset(100%);overflow:hidden}
+.source{justify-content:flex-start;margin:19px 0;background:#eff4f7;padding:13px 15px;border-radius:8px;font-size:15px;overflow-wrap:anywhere}
+.source>span{min-width:0}
+.accent{font-size:13px;color:#85520c;font-weight:680}
+.fields{display:grid;gap:12px;align-items:end;grid-template-columns:1fr 1fr 1fr 1.12fr 1.55fr auto}
+.fields>label{font-size:14px;font-weight:650;min-width:0}
+.fields input,.fields select{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400}
+.micro{margin:15px 0 0}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+#feedback{margin:16px 0;color:#614109;font-size:15px}
+#feedback:not(:empty){background:#fdf1cd;border-radius:9px;padding:13px 17px}
+#feedback.error{background:#ffe0d8;color:#792e1e}
+.results{padding:13px 0 16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.metrics button{text-align:left;color:var(--stone);border-color:var(--edge);border-radius:14px;padding:16px 21px}
+.metrics button strong{display:block;font-size:35px;line-height:1.2;letter-spacing:-1px;color:var(--ink);margin-top:5px}
+.metrics button[aria-pressed="true"]{border-color:var(--green);background:var(--ink);color:#dcf6e2}
+.metrics button[aria-pressed="true"] strong{color:white}
+.rows{padding-bottom:15px}
+#search{max-width:min(100%,275px)}
+#notes:empty{display:none}
+.scroller{overflow:auto;margin:17px 0 11px;border:1px solid var(--edge);border-radius:9px}
+table{border-collapse:collapse;min-width:775px;width:100%;font-size:14px}
+td,th{text-align:left;padding:13px 14px;vertical-align:top;border-bottom:1px solid var(--edge)}
+td:nth-child(3){font-family:ui-monospace,monospace;word-break:break-all;max-width:220px}
+td:last-child{max-width:345px}
+th{font-size:13px;font-weight:700;background:#f1f4f4;white-space:nowrap;color:var(--stone)}
+tbody tr:last-child td{border:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:13px;font-weight:690;background:#e7edf3;color:#3d576c;border-radius:6px;padding:2px 9px;white-space:nowrap}
+.badge.hold{color:#854b0c;background:#ffedcf}
+.badge.ready{color:#07503d;background:var(--pale)}
+.pages button{font-size:14px;min-height:38px;padding:6px 11px}
+hr{border:0;border-top:1px solid var(--edge);margin:20px 0 15px}
+.check{flex-wrap:nowrap;align-items:flex-start;cursor:pointer;font-size:15px;margin-bottom:16px}
+.check input{min-height:0;flex:none;width:19px;height:19px;margin:3px 0 0;accent-color:var(--green)}
+.next{background:#e4eee8;border-color:#c9dfd0;padding:24px 28px}
+a{color:#03563c;font-weight:700;text-underline-offset:4px}
+footer{padding:12px 0 40px}
+@media(max-width:920px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.nav .minor{display:none}}
+@media(max-width:630px){.wrap{width:92%}.nav{padding:12px 0}.brand{font-size:16px}#lang{margin:0}.intro{padding:24px 0}.card,.next{padding:18px 16px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics button{padding:13px 15px}.fields>label:nth-child(5),.fields>button{grid-column:1/-1}.minor,.micro{font-size:13px}.intro p{font-size:16px}.cluster>*:not(.upload){flex:1 1 auto;text-align:center}.cluster{width:100%}.pages .cluster{width:auto}.source{gap:5px}.top{gap:10px}.icon{margin-right:4px}}
+</style></head>
+<body><noscript>Please enable JavaScript to use this local file. 本地工具需要启用 JavaScript。</noscript>
+<header><div class="wrap nav"><span class="brand"><span class="icon" aria-hidden="true">▥</span> Kanokeine Tools</span><div><span class="minor" data-t="offline"></span> <button id="lang" type="button">简体中文</button></div></div></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow" data-t="product"></span><h1 data-t="title"></h1><p data-t="desc"></p></section>
+<section class="card">
+<div class="top"><h2 data-t="source"></h2><div class="cluster"><button id="shop" data-t="shopSample"></button><button id="woo" data-t="wooSample"></button><label for="file" class="btn primary" data-t="choose"></label><input class="upload" id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"></div></div>
+<div class="source"><span id="fileName"></span> <span class="accent" id="demo"></span></div>
+<div class="fields">
+<label><span data-t="currency"></span><input id="currency" placeholder="USD" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<label><span data-t="unit"></span><input id="unit" placeholder="each" maxlength="48" autocomplete="off" spellcheck="false"></label>
+<label><span data-t="decimal"></span><select id="decimal"><option value="dot">12.50</option><option value="comma">12,50</option></select></label>
+<label><span data-t="delimiter"></span><select id="delimiter"><option value="auto" data-t="auto"></option><option value="comma" data-t="comma"></option><option value="semicolon" data-t="semicolon"></option><option value="tab" data-t="tab"></option></select></label>
+<label><span data-t="promoLabel"></span><select id="promotions"><option value="hold" data-t="promoHold"></option><option value="base" data-t="promoUse"></option></select></label>
+<button class="primary" id="go" data-t="go"></button></div>
+<p class="micro" data-t="terms"></p><details><summary data-t="formats"></summary><p data-t="formatInfo"></p><p data-t="limits"></p><p data-t="promoInfo"></p></details>
+</section>
+<p id="feedback" role="status" aria-live="polite"></p>
+<section id="result" hidden>
+<div class="top results"><h2 data-t="result"></h2><span id="profile"></span></div>
+<div class="metrics" id="metrics" role="group" aria-label="Filter"></div>
+<div class="card rows">
+<div class="top"><div><h2 id="tableTitle"></h2><span class="minor" data-t="recordInfo"></span></div><input id="search" type="search" aria-label="SKU" placeholder="SKU" maxlength="160" autocomplete="off" spellcheck="false"></div>
+<p class="micro" id="notes"></p>
+<div class="scroller" tabindex="0"><table><thead><tr><th data-t="record"></th><th data-t="status"></th><th>SKU</th><th class="num" data-t="cost"></th><th class="num" data-t="price"></th><th data-t="issues"></th></tr></thead><tbody id="data"></tbody></table></div>
+<div class="top pages"><span id="range" role="status"></span><div class="cluster"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div></div></div>
+<div class="card save">
+<h2 data-t="save"></h2>
+<p data-t="scope"></p><div class="cluster"><button id="report" data-t="report"></button><button id="held" data-t="held"></button></div>
+<hr><p id="limitDescription"></p><label class="check" id="partial"><input type="checkbox" id="approve"><span data-t="approve"></span></label>
+<button id="catalog" class="primary" data-t="catalog"></button><p class="micro" data-t="guard"></p>
+</div></section>
+<aside class="next"><h2 data-t="followup"></h2><p data-t="pitch"></p><a id="store" href="https://kanokeine-tools-shop.fourthwall.com/products/sku-price-review-offline-supplier-price-list-margin-checker?utm_source=github&amp;utm_medium=local_tool&amp;utm_campaign=store_catalog_prep" rel="noopener noreferrer" target="_blank" data-t="link"></a><p class="micro" data-t="disclose"></p></aside>
+<footer><strong>Store Catalog Prep 1.0</strong><p data-t="foot"></p></footer></main><script>'use strict';
+// Store Catalog Prep 1.0. Pure functions, no file, DOM, account or network access.
+const CatalogPrep = (() => {
+  const LIMIT = {bytes:8*1024*1024, rows:50000, columns:250, cells:1000000, field:512*1024};
+  const delims = { comma:',', tab:'\t', semicolon:';' };
+  function fail(code, row=0, detail='') {
+    throw Object.assign(new Error(code+(row?' (record '+row+')':'')+(detail?' / '+detail:'')), {code,row,detail});
+  }
+  function decode(data) {
+    if (data.byteLength>LIMIT.bytes) fail('size');
+    try {return new TextDecoder('utf-8',{fatal:true}).decode(data);}
+    catch {fail('encoding');}
+  }
+  function parse(text, delimiter='auto') {
+    if (typeof text!=='string' || text.length>LIMIT.bytes || new TextEncoder().encode(text).length>LIMIT.bytes) fail('size');
+    text=text.replace(/^\uFEFF/,'');
+    if (text.includes('\0')) fail('encoding');
+    if (delimiter==='auto') {
+      const seen=new Set();
+      let quotes=false;
+      for (const c of text) {
+        if (c==='\r'||c==='\n') break;
+        if (c==='"') quotes=!quotes;
+        if (!quotes && ',;\t'.includes(c)) seen.add(c);
+      }
+      if (quotes || seen.size!==1) fail('separator');
+      delimiter=Object.keys(delims).find(k=>seen.has(delims[k]));
+    }
+    if (!Object.hasOwn(delims,delimiter)) fail('separator');
+    const sep=delims[delimiter], rows=[];
+    let buffer='', fields=[], quoted=false, closed=false, headers=null;
+    const record=()=>headers?rows.length+2:1;
+    function finishField() {
+      if (buffer.length>LIMIT.field) fail('field_limit',record());
+      fields.push(buffer); buffer=''; closed=false;
+      if (fields.length>LIMIT.columns) fail('columns',record());
+    }
+    function finishRow() {
+      if (!closed && !fields.length && !buffer) return; // Blank physical lines only.
+      finishField();
+      if (!headers) {
+        headers=fields.map(s=>s.trim().toLowerCase());
+        if (headers.some(s=>!s || /[\p{C}]/u.test(s)) || new Set(headers).size!==headers.length) fail('headers',1);
+      } else {
+        if (fields.length!==headers.length) fail('width',record());
+        if ((rows.length+1)*headers.length>LIMIT.cells||rows.length===LIMIT.rows) fail('capacity',record());
+        rows.push(fields);
+      }
+      fields=[];
+    }
+    for (let i=0;i<text.length;i++) {
+      const c=text[i];
+      if (quoted) {
+        if (c!=='"') buffer+=c;
+        else if (text[i+1]==='"') {buffer+='"';i++;}
+        else {quoted=false;closed=true;}
+      } else if (c===sep) finishField();
+      else if (c==='\r' || c==='\n') {
+        finishRow();
+        if (c==='\r' && text[i+1]==='\n') i++;
+      } else if (closed) fail('quotes',record());
+      else if (c==='"') {
+        if (buffer) fail('quotes',record());
+        quoted=true;
+      } else buffer+=c;
+      if (buffer.length>LIMIT.field) fail('field_limit',record());
+    }
+    if (quoted) fail('quotes',record());
+    finishRow();
+    if (!headers || !rows.length) fail('empty');
+    return {headers,rows,delimiter};
+  }
+  function columns(headers) {
+    const get=(...aliases)=>{
+      const found=aliases.map(a=>headers.indexOf(a)).filter(i=>i>=0);
+      if (found.length>1) fail('ambiguous',1,aliases.join(' / '));
+      return found[0]??-1;
+    };
+    const shop=get('cost per item')!==-1, woo=get('cost of goods')!==-1;
+    if (!shop && !woo) fail('missing_cost',1);
+    if (shop && woo) fail('mixed',1);
+    const profile=shop?'shopify':'woo';
+    const required=(...names)=>{const i=get(...names); if (i===-1) fail('missing_column',1,names.join(' / ')); return i;};
+    const f=shop?{
+      sku:required('sku','variant sku'), price:required('price','variant price'), cost:required('cost per item'),
+      code:required('url handle','handle'), status:get('status'), compare:get('compare-at price','variant compare at price','compare at price'),
+      image:get('product image url','image src'), imagePos:get('image position'), imageAlt:get('image alt text')
+    }:{
+      sku:required('sku'),price:required('regular price'),cost:required('cost of goods'),type:required('type'),
+      status:get('published'),sale:get('sale price'),start:get('date sale price starts'),end:get('date sale price ends')
+    };
+    f.unit=get('unit','selling unit'); f.currency=get('currency','currency code');
+    return {profile,f};
+  }
+  function money(raw,mark) {
+    const s=raw.trim();
+    const parts=(mark==='dot'?/^(\d{1,12})(?:\.(\d{1,2}))?$/:/^(\d{1,12})(?:,(\d{1,2}))?$/).exec(s);
+    if (!parts) return '';
+    const digits=parts[1].replace(/^0+(?=\d)/,''), f=(parts[2]||'').padEnd(2,'0');
+    return digits==='0'&&f==='00'?'':digits+'.'+f;
+  }
+  const hidden=/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
+  const unsafe=s=>hidden.test(s)||/^[=+\-@'"]/u.test(s.normalize('NFKC').trimStart());
+  function options(o) {
+    if (!o || typeof o.currency!=='string'|| !/^[A-Za-z]{3}$/.test(o.currency)) fail('currency');
+    if (typeof o.unit!=='string'||!o.unit.trim()||o.unit!==o.unit.trim()||o.unit.length>48||unsafe(o.unit)) fail('unit');
+    if (!['dot','comma'].includes(o.decimal??'dot')) fail('decimal');
+    if (!['hold','base'].includes(o.promotions??'hold')) fail('promotions');
+    return {unit:o.unit,currency:o.currency.toUpperCase(),decimal:o.decimal??'dot',promotions:o.promotions??'hold',delimiter:o.delimiter??'auto'};
+  }
+  function inspect(text,input) {
+    const cfg=options(input);
+    const {headers,rows,delimiter}=parse(text,cfg.delimiter);
+    const {profile,f}=columns(headers);
+    const shop=profile==='shopify', flags=new Map(), duplicates=new Map(), near=new Map();
+    const cell=(r,i)=>i>=0?r[i].trim():'';
+    const images=new Set([f.code,f.image,f.imagePos,f.imageAlt]);
+    const imageRow=r=>shop && cell(r,f.code) && cell(r,f.image) && r.every((v,i)=>images.has(i)||!v.trim());
+    const type=r=>cell(r,f.type).toLowerCase().split(',').map(x=>x.trim());
+    if (shop && f.status>=0) {
+      for (const r of rows) {
+        const handle=cell(r,f.code), s=cell(r,f.status).toLowerCase();
+        if (s && handle) {
+          if (!flags.has(handle)) flags.set(handle,new Set());
+          flags.get(handle).add(s);
+        }
+      }
+    }
+    const count=(m,k)=>m.set(k,(m.get(k)||0)+1);
+    const key=sku=>sku.normalize('NFKC').toUpperCase().replace(/^0+(?=\d+$)/,'');
+    const records=rows.map((r,i)=>{
+      const e={record:i+2,sku:'',cost:'',price:'',issues:[],notes:[]};
+      if (imageRow(r)) return {...e,state:'skip',notes:['image']};
+      const kinds=shop?[]:type(r);
+      if (kinds[0]==='variable'&&kinds.slice(1).every(k=>['virtual','downloadable'].includes(k))) return {...e,state:'skip',notes:['parent']};
+      const issue=s=>e.issues.push(s);
+      const raw=r[f.sku], sku=raw.trim();
+      if (!sku) issue('blank_sku');
+      else if (sku.length>160 || unsafe(raw)) issue('unsafe_sku');
+      else {
+        e.sku=sku;
+        if (sku!==raw) issue('outer_space');
+        if (/^\d+(?:\.\d+)?[Ee][+\-]?\d+$/.test(sku)) issue('scientific');
+        count(duplicates,sku);
+        const k=key(sku);
+        if (!near.has(k)) near.set(k,sku);
+        else if (near.get(k)!==sku) near.set(k,null);
+      }
+      e.cost=money(r[f.cost],cfg.decimal); e.price=money(r[f.price],cfg.decimal);
+      if (!e.cost) issue(cell(r,f.cost)?'invalid_cost':'blank_cost');
+      if (!e.price) issue(cell(r,f.price)?'invalid_price':'blank_price');
+      if (f.currency>=0 && cell(r,f.currency).toUpperCase()!==cfg.currency) issue('currency_conflict');
+      if (f.unit>=0 && cell(r,f.unit)!==cfg.unit) issue('unit_conflict');
+      let promo=false;
+      if (shop) {
+        const handle=cell(r,f.code);
+        if (!handle) issue('handle');
+        const group=flags.get(handle);
+        if (f.status>=0 && (!(group?.has('active')) || group.size!==1)) issue('status');
+        promo=!!cell(r,f.compare);
+      } else {
+        if (!['simple','variation'].includes(kinds[0])||kinds.slice(1).some(k=>!['virtual','downloadable'].includes(k))) issue('type');
+        if (f.status>=0 && cell(r,f.status)!=='1') issue('status');
+        promo=!!(cell(r,f.sale)||cell(r,f.start)||cell(r,f.end));
+      }
+      if (promo) {
+        if (cfg.promotions==='hold') issue('promo');
+        else e.notes.push('base_price');
+      }
+      return e;
+    });
+    const stats={input:records.length,ready:0,hold:0,skip:0}, counts=Object.create(null);
+    for (const r of records) {
+      if (!r.state) {
+        if (r.sku && duplicates.get(r.sku)>1) r.issues.push('duplicate');
+        if (r.sku && near.get(key(r.sku))===null) r.issues.push('similar');
+        r.state=r.issues.length?'hold':'ready';
+      }
+      stats[r.state]++;
+      for (const code of [...r.issues,...r.notes]) counts[code]=(counts[code]||0)+1;
+    }
+    return {profile,config:{...cfg,delimiter},statusChecked:f.status>=0,stats,counts,records};
+  }
+  const safeCell=s=>{
+    const t=String(s);
+    if (unsafe(t)) fail('output_guard');
+    return /[",;\t\r\n]/.test(t)?'"'+t.replaceAll('"','""')+'"':t;
+  };
+  function exportCSV(report,mode='catalog') {
+    if (!['catalog','report','held'].includes(mode)) fail('output_mode');
+    const ready=mode==='catalog';
+    const data=[ready?'sku,cost,price,unit,currency':'record,state,sku,cost,price,reasons,notes'];
+    for (const r of report.records) {
+      if ((ready && r.state!=='ready')||(mode==='held'&&r.state!=='hold')) continue;
+      const fields=ready?[r.sku,r.cost,r.price,report.config.unit,report.config.currency]:
+        [r.record,r.state,r.sku,r.cost,r.price,r.issues.join('|'),r.notes.join('|')];
+      data.push(fields.map(safeCell).join(','));
+    }
+    const out=data.join('\r\n')+'\r\n';
+    if (ready && new TextEncoder().encode(out).length+3>LIMIT.bytes) fail('export_size');
+    return out;
+  }
+  return {LIMIT,decode,parse,money,inspect,exportCSV};
+})();
+if (typeof module!=='undefined'&&module.exports) module.exports=CatalogPrep;
+
+'use strict';
+const Words={
+ shopSample:['Shopify example','Shopify 样例'],wooSample:['WooCommerce example','WooCommerce 样例'],
+ offline:['Local file · No sign-in','本地运行 · 无需登录'],
+ product:['STORE CATALOG PREP    /    1.0','网店商品表整理工具    /    1.0'],
+ title:['Get your catalog ready for a cost review','整理网店商品表，准备核对成本'],
+ desc:['Check a Shopify or WooCommerce product CSV. Separate usable prices from rows that need attention, then download a five-column catalog.','检查 Shopify 或 WooCommerce 的商品 CSV。把可用价格、异常行和无需处理的行分开，导出五列商品表。'],
+ source:['1 / Choose a file or try a sample','1 / 选择文件或试用样例'],
+ choose:['Choose a file','选择文件'],sample:['Fictional example','虚构样例'],
+ currency:['Currency','币种'],unit:['Unit sold','销售单位'],decimal:['Decimal','小数点'],delimiter:['Separator','分隔符'],
+ auto:['Detect','自动识别'],comma:['Comma','逗号'],semicolon:['Semicolon','分号'],tab:['Tab','制表符'],
+ promoLabel:['Promotion fields','促销相关字段'],promoHold:['Hold for review','留待复核'],promoUse:['Use base fields','采用基础价列'],
+ go:['Check file','检查文件'],
+ terms:['Use one currency and one selling unit throughout the file. Confirm the tax basis and pack size first. The tool never contacts your store.','本文件只能使用一种币种和一个销售单位。请先确认税费口径和包装规格。本工具不会连接你的店铺。'],
+ formats:['Supported columns, price rules and limits','支持的列名、定价规则及限制'],
+ formatInfo:['Use English headers. Shopify needs URL handle, SKU, Price and Cost per item. Earlier Handle, Variant SKU and Variant Price also work. WooCommerce needs Type, SKU, Regular price and Cost of goods. Enable and export core cost data first.','使用英文表头。Shopify 需有 URL handle、SKU、Price 和 Cost per item。兼容较早的 Handle、Variant SKU 和 Variant Price。WooCommerce 需有 Type、SKU、Regular price 和 Cost of goods，请先确认导出中含有成本数据。'],
+ limits:['Use UTF-8 text, up to 8 MiB, 50,000 data rows, 250 columns and 1,000,000 data cells. Positive costs and prices with at most two decimal places. No thousands separators or currency symbols.','请使用 UTF-8 文本，最多 8 MiB、50,000 行数据、250 列、100 万个数据单元格。成本与售价须为正数，最多两位小数，不含千分位和币种符号。'],
+ promoInfo:['By default any populated Shopify compare-at price or WooCommerce sale price or schedule holds the row. Base fields always use Shopify Price or WooCommerce Regular price. The tool ignores international, compare-at and sale amounts. Verify actual promotions yourself.','Shopify 划线价、WooCommerce 促销价或促销日期有值时，默认留待复核。采用基础价列时，只读取 Shopify 的 Price 或 WooCommerce 的 Regular price。忽略国际市场价、划线价和促销价。请自行核对实际促销情况。'],
+ result:['2 / Check the rows','2 / 检查各行'],input:['All rows','全部'],ready:['Ready','可用'],hold:['Needs review','待复核'],skip:['Skipped','跳过'],
+ recordInfo:['Record 1 is the header. Blank lines do not count.','第 1 条记录是表头，空行不计。'],record:['Record','记录号'],status:['Result','结果'],cost:['Cost','成本'],price:['Price','售价'],issues:['Reason or note','原因或备注'],
+ prev:['Previous','上一页'],next:['Next','下一页'],emptyView:['No matching records','没有匹配的记录'],show:['Showing','当前显示'],of:['of','共'],
+ save:['3 / Save the files','3 / 保存文件'],scope:['Reports cover the entire input, regardless of the selected view or search. Blank or unsafe identifiers and invalid prices are withheld. Use the record numbers to locate the originals.','报告始终按全表导出，不受筛选和搜索影响。空白或不安全的编号和无效价格会留空。请用记录号回查原表。'],
+ report:['Full audit CSV','完整检查表 CSV'],held:['Rows to review CSV','待复核行 CSV'],
+ approve:['I checked the held records and want a partial catalog containing only the ready rows.','我已检查待复核行，确认仅导出可用行。'],
+ catalog:['Download catalog CSV','下载五列商品表 CSV'],guard:['For analysis only. Never upload these CSVs into your store. Import SKU as text in spreadsheet software to preserve leading zeros.','仅用于分析。请勿把导出结果上传回网店。使用表格软件时将 SKU 作为文本导入，保留前导零。'],
+ followup:['Compare with your supplier','与供货商报价对照'],
+ pitch:['The catalog contains sku, cost, price, unit and currency. Use these fields in your own spreadsheet, or match the catalog against a supplier CSV in our optional paid tool.','输出列为 sku、cost、price、unit、currency。可以用自己的表格处理，也可选用付费软件匹配供应商报价并复核毛利。'],
+ link:['View SKU Price Review in our store ↗','在店铺查看 SKU Price Review ↗'],
+ disclose:['External store link. We earn revenue if you buy. No input data is sent when you open it.','外部店铺链接，购买后卖家会获得收入。打开链接时不附带导入数据。'],
+ foot:['Independent project. No affiliation with Shopify or WooCommerce. MIT license. Built with AI assistance. Close or reload to clear the current work. Keep your source and reports private.','独立项目，与 Shopify 或 WooCommerce 无隶属关系。采用 MIT 许可，使用了 AI 辅助制作。关闭或刷新会清空本次工作，请妥善保管原文件与报告。'],
+ priceShop:['Shopify Price','Shopify 的 Price'],priceWoo:['WooCommerce Regular price','WooCommerce 的 Regular price'],
+ basis:['Price source','售价来源'],noStatus:['No status column. Check that the source only covers products you want to include.','没有状态列，请确认原表包含的商品范围。'],
+ blanks:['Missing costs are never filled from a parent product.','变体缺失的成本不会用父商品成本补齐。'],
+ maximum:['Catalog rows','可导出行数'],none:['No usable rows. Check the report and the decimal setting.','没有可用行，请检查报告和小数点设置。'],
+ stale:['The file or settings changed. Check the file to refresh the results.','文件或设置已变更，请点击检查文件更新结果。'],
+ loading:['Reading the file locally…','正在本地读取文件…'],readError:['Cannot read this file. Choose another local UTF-8 export.','文件无法读取，请重新选择本地 UTF-8 文件。'],
+ rowNumber:['Record','记录号'],skuSearch:['Filter by SKU','按 SKU 筛选'],filled:['Review these rows in the original product export.','请在原始商品导出表中复核这些记录。'],
+};
+const Reason={
+ blank_sku:['Missing SKU','缺少 SKU'],unsafe_sku:['Identifier withheld for safety or length','编号含风险字符或长度超限，已隐藏'],outer_space:['Spaces around SKU','SKU 首尾含空格'],scientific:['Possible scientific notation','编号疑似科学计数法'],
+ blank_cost:['Cost missing','成本缺失'],blank_price:['Price missing','售价缺失'],invalid_cost:['Invalid or zero cost','成本无效或为零'],invalid_price:['Invalid or zero price','售价无效或为零'],
+ currency_conflict:['Currency does not match','币种不符'],unit_conflict:['Unit does not match','单位不符'],handle:['Missing handle','缺少商品标识'],
+ status:['Publication status needs checking','核实发布状态'],type:['Unsupported product type','不支持的商品类型'],
+ duplicate:['Repeated SKU','SKU 重复'],similar:['Similar SKUs, check case, width or zeros','检查大小写、全半角或前导零'],promo:['Check promotion fields','核实促销字段'],
+ image:['Extra image row','商品附图行'],parent:['Variable parent','多变体父商品'],base_price:['Base field selected','已选基础价列'],
+};
+const Errors={
+ size:['The file exceeds 8 MiB.','文件超过 8 MiB。'],encoding:['Use UTF-8 text. Convert workbooks to CSV first.','请使用 UTF-8 文本。工作簿需先导出为 CSV。'],
+ separator:['Select the correct separator and use single-line headings.','请选择正确的分隔符，使用单行表头。'],
+ headers:['Use nonempty, unique column names without control characters.','表头不得为空、重复或含控制字符。'],
+ field_limit:['A field exceeds 524,288 characters. Remove unneeded descriptions.','字段超过 524,288 个字符，请移除不必要的描述。'],
+ columns:['Keep at most 250 columns.','最多保留 250 列。'],width:['Record width differs from the header. Check separators and quotes.','记录列数与表头不符，请检查分隔符和引号。'],
+ capacity:['Keep at most 50,000 data rows and one million data cells.','请将数据控制在 50,000 行、100 万个单元格内。'],
+ quotes:['Check the placement of double quotes.','请检查双引号的位置和配对。'],empty:['No product records found.','没有商品记录。'],
+ missing_cost:['Missing Cost per item or Cost of goods. Export costs as well as prices.','缺少 Cost per item 或 Cost of goods，请在导出时包括成本。'],
+ mixed:['Two platform cost columns found. Use one export at a time.','发现两个平台的成本列，一次只处理一份导出。'],
+ ambiguous:['Several headers mean the same thing. Keep only one.','存在含义相同的表头，请只保留一列。'],missing_column:['Missing required column.','缺少必需的列。'],
+ currency:['Confirm a three-letter currency for this file.','请确认本表使用的三字母币种。'],unit:['Confirm a single unit, 1–48 characters without a formula prefix or outer spaces.','请确认统一销售单位，限 1 至 48 字符，不能有公式前缀或首尾空格。'],
+ export_size:['The catalog would exceed 8 MiB. Reduce its size and retain the duplicate checks.','输出将超过 8 MiB，请精简数据并保留查重。'],
+ fallback:['Check the data, settings and browser support.','请检查数据、设置与浏览器支持情况。']
+};
+
+const Samples={"shopify-products":"URL handle,Title,SKU,Price,Cost per item,Compare-at price,Status,Product image URL,Image position,Image alt text,Price / International,Option1 value\nenamel-cup,\"Travel cup, enamel\",0018,10.00,6.00,,active,https://example.invalid/cup.jpg,1,Cup,18,Red\nenamel-cup,,MUG-02,14.00,8.40,,,,,,29,Blue\nenamel-cup,,,,,,,https://example.invalid/side.jpg,2,Cup from the side,,\nday-bag,\"Everyday\ncarry bag\",BAG-19,21.00,12,,active,,,,31,\ndesk-stand,Desk stand,STAND-11,27.00,,,active,,,,,\nnote-card,Note card,CARD-7,2.00,0.50,,active,,,,,\ngift-card,Gift card,CARD-7,20.00,13.00,,active,,,,,\ntote,Tote,TOTE-10,19.00,12.50,25.00,active,,,,,\ntag,Cotton tag,TAG-01,2.00,0.20,,draft,,,,,\nstamp,Hand stamp,,5.00,1.50,,active,,,,,\ncap,Snap cap,HAT-1,18,9,,active,,,,,\nrunning-cap,Running cap,hat-1,22,7,,active,,,,,\n","woo-products":"ID;Type;SKU;Name;Published;Regular price;Sale price;Cost of goods;Parent\n81;simple;0018;Enamel cup;1;10,00;;6,00;\n82;variable;MUG;Travel mug;1;;;4,37;\n83;variation;MUG-02;Travel mug, blue;1;14,00;;8,40;MUG\n84;variation;MUG-03;Travel mug, white;1;12,00;;;MUG\n85;simple;BAG-19;Day bag;1;21,00;;12,00;\n86;simple;CUP-11;Tea cup;1;10,00;8,75;5,00;\n87;simple;CUP-12;Test cup;0;12,00;;4,00;\n88;external;X-9;Outside listing;1;10,00;;4,00;\n"};
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id), create=(tag,value,css)=>{
+   const n=document.createElement(tag); if(value!==undefined)n.textContent=value;
+   if(css)n.className=css; return n;
+ };
+ let lang=0,source='',filename='',example='',cache=null,page=0,view='input',query='',pending=0,notice='',detail=null;
+ const tr=k=>Words[k][lang];
+ const settings=['currency','unit','decimal','delimiter','promotions'];
+ const windows=40;
+ function feedback(){
+   let s=notice?tr(notice):'';
+   if(detail){
+     s=(Errors[detail.code]||Errors.fallback)[lang];
+     if(detail.row)s+='  '+tr('rowNumber')+' '+detail.row;
+     if(detail.detail)s+='  /  '+detail.detail;
+   }
+   $('feedback').className=detail?'error':'';
+   $('feedback').textContent=s;
+ }
+ function showFile(){
+   $('fileName').textContent=filename;
+   $('demo').textContent=example?tr('sample'):'';
+ }
+ function language(){
+   document.documentElement.lang=lang?'zh-Hans':'en';
+   for (const n of document.querySelectorAll('[data-t]')) n.textContent=tr(n.dataset.t);
+   $('lang').textContent=lang?'English':'简体中文';
+   $('metrics').setAttribute('aria-label',tr('result'));
+   $('search').placeholder=tr('skuSearch');$('search').setAttribute('aria-label',tr('skuSearch'));
+   showFile();feedback();if(cache)draw();
+ }
+ function buttons() {
+   const r=cache?.stats;
+   $('catalog').disabled=!r || !r.ready || (r.hold>0&&!$('approve').checked);
+   $('held').disabled=!r?.hold;$('report').disabled=!r;
+   $('go').disabled=!source;
+ }
+ function clear(s='stale',err=null) {
+   cache=null;
+   view='input';query='';page=0;
+   $('result').hidden=true;$('approve').checked=false;$('search').value='';
+   $('data').replaceChildren();$('metrics').replaceChildren();
+   detail=err;notice=s;buttons();feedback();
+ }
+ function compute(){
+   if(!source)return;
+   clear('');
+   try{
+     const cfg=Object.fromEntries(settings.map(k=>[k,$(k).value]));
+     cache=CatalogPrep.inspect(source,cfg);
+     view=cache.stats.hold?'hold':'input';
+     draw();
+   }catch(e){clear('',e);}
+ }
+ function draw(){
+   const r=cache;if(!r)return;
+   $('profile').textContent=[r.profile==='shopify'?'Shopify':'WooCommerce',r.config.currency,r.config.unit,tr(r.config.delimiter)].join('  /  ');
+   const ack=[];
+   if(!r.statusChecked)ack.push(tr('noStatus'));
+   if(r.profile==='woo')ack.push(tr('blanks'));
+   ack.push(tr('basis')+' — '+tr(r.profile==='woo'?'priceWoo':'priceShop'));
+   $('notes').textContent=ack.join('   ');
+   const cards=[];
+   for(const f of ['input','ready','hold','skip']){
+     const x=create('button',tr(f));
+     x.append(create('strong',String(r.stats[f])));
+     x.setAttribute('aria-pressed',String(view===f));x.type='button';
+     x.addEventListener('click',()=>{
+       view=f;page=0;query='';$('search').value='';
+       for(const b of cards)b.setAttribute('aria-pressed',String(x===b));
+       rows();
+     });
+     cards.push(x);
+   }
+   $('metrics').replaceChildren(...cards);
+   $('partial').hidden=!(r.stats.hold&&r.stats.ready);
+   $('limitDescription').textContent=r.stats.ready?tr('maximum')+'  '+r.stats.ready+' / '+r.stats.input:tr('none');
+   $('result').hidden=false;rows();buttons();
+ }
+ function rows(){
+   if(!cache)return;
+   const records=cache.records.filter(r=>(view==='input'||r.state===view)&&(!query||r.sku.toLowerCase().includes(query)));
+   const start=page*windows, end=Math.min(records.length,start+windows);
+   $('prev').disabled=start===0; $('next').disabled=end>=records.length;
+   $('range').textContent=!records.length?tr('emptyView'):tr('show')+' '+(start+1)+'–'+end+'  /  '+records.length;
+   $('tableTitle').textContent=tr(view);
+   const nodes=[];
+   for(const r of records.slice(start,end)){
+     const n=create('tr'),pill=create('td');
+     pill.append(create('span',tr(r.state),'badge '+r.state));
+     const reasons=[...r.issues,...r.notes].map(k=>Reason[k][lang]).join(' · ');
+     n.append(create('td',r.record),pill,create('td',r.sku||'—'),create('td',r.cost||'—','num'),
+       create('td',r.price||'—','num'),create('td',reasons||'—'));
+     nodes.push(n);
+   }
+   $('data').replaceChildren(...nodes);
+ }
+ function sample(key){
+   pending++;$('file').value='';example=key;filename=key+'.csv';source=Samples[key];
+   $('currency').value='USD';$('unit').value='each';$('decimal').value=key==='woo-products'?'comma':'dot';
+   $('delimiter').value='auto';$('promotions').value='hold';
+   showFile();compute();
+ }
+ async function fileChange(){
+   const f=$('file').files[0];if(!f)return;
+   const ticket=++pending;
+   example='';filename=f.name;source='';showFile();clear('loading');
+   $('file').value='';
+   for(const k of settings)$(k).value=({currency:'',unit:'',delimiter:'auto',promotions:'hold',decimal:'dot'})[k];
+   try{
+     if(f.size>CatalogPrep.LIMIT.bytes)throw {code:'size'};
+     const content=await f.arrayBuffer();
+     if(ticket!==pending)return;
+     source=CatalogPrep.decode(content);
+     if(!source.trim())throw {code:'empty'};
+     clear('stale');
+   }catch(e){
+     if(ticket!==pending)return;
+     source='';clear(e.code?'':'readError',e.code?e:null);
+   }
+ }
+ function exportFile(kind){
+   if(!cache || $(kind).disabled)return;
+   try{
+     const csv=CatalogPrep.exportCSV(cache,kind);
+     const a=create('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+     const link=a.href;
+     a.download=(example?'sample-':'')+'catalog-prep-'+kind+'.csv';
+     document.body.append(a);
+     try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(link),12000);}
+   } catch(e){detail=e;feedback();}
+ }
+ $('lang').addEventListener('click',()=>{lang=1-lang;language();});
+ $('shop').addEventListener('click',()=>sample('shopify-products'));
+ $('woo').addEventListener('click',()=>sample('woo-products'));
+ $('file').addEventListener('change',fileChange);
+ $('go').addEventListener('click',compute);
+ for (const k of settings) for (const ev of ['input','change']) $(k).addEventListener(ev,()=>{if(source)clear();});
+ $('search').addEventListener('input',()=>{query=$('search').value.trim().toLowerCase();page=0;rows();});
+ $('prev').addEventListener('click',()=>{if(!$('prev').disabled){page--;rows();}});
+ $('next').addEventListener('click',()=>{if(!$('next').disabled){page++;rows();}});
+ $('approve').addEventListener('change',buttons);
+ for(const k of ['catalog','held','report']) $(k).addEventListener('click',()=>exportFile(k));
+ language();sample('shopify-products');
+})();
+</script></body></html>

@@ -1,0 +1,9 @@
+ID;Type;SKU;Name;Published;Regular price;Sale price;Cost of goods;Parent
+81;simple;0018;Enamel cup;1;10,00;;6,00;
+82;variable;MUG;Travel mug;1;;;4,37;
+83;variation;MUG-02;Travel mug, blue;1;14,00;;8,40;MUG
+84;variation;MUG-03;Travel mug, white;1;12,00;;;MUG
+85;simple;BAG-19;Day bag;1;21,00;;12,00;
+86;simple;CUP-11;Tea cup;1;10,00;8,75;5,00;
+87;simple;CUP-12;Test cup;0;12,00;;4,00;
+88;external;X-9;Outside listing;1;10,00;;4,00;

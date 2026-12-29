@@ -1,0 +1,14 @@
+URL handle,Title,SKU,Price,Cost per item,Compare-at price,Status,Product image URL,Image position,Image alt text,Price / International,Option1 value
+enamel-cup,"Travel cup, enamel",0018,10.00,6.00,,active,https://example.invalid/cup.jpg,1,Cup,18,Red
+enamel-cup,,MUG-02,14.00,8.40,,,,,,29,Blue
+enamel-cup,,,,,,,https://example.invalid/side.jpg,2,Cup from the side,,
+day-bag,"Everyday
+carry bag",BAG-19,21.00,12,,active,,,,31,
+desk-stand,Desk stand,STAND-11,27.00,,,active,,,,,
+note-card,Note card,CARD-7,2.00,0.50,,active,,,,,
+gift-card,Gift card,CARD-7,20.00,13.00,,active,,,,,
+tote,Tote,TOTE-10,19.00,12.50,25.00,active,,,,,
+tag,Cotton tag,TAG-01,2.00,0.20,,draft,,,,,
+stamp,Hand stamp,,5.00,1.50,,active,,,,,
+cap,Snap cap,HAT-1,18,9,,active,,,,,
+running-cap,Running cap,hat-1,22,7,,active,,,,,

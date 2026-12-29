@@ -6,6 +6,10 @@ Which supplier is cheaper when one ships in cases of 24 and the other in cases o
 
 ![Two fictional offers for 100 units. Harbor charges six dollars per unit and ships 120 for 720 dollars. Pier charges 6.72 each and ships exactly 100 for 672 dollars.](docs/order-comparison.svg)
 
+## Start from a store export
+
+Use **[Store Catalog Prep](catalog-prep/README.md)** to check a Shopify or WooCommerce product CSV before comparing quotes. It holds ambiguous SKUs and costs and skips image-only or variable-parent rows. The offline HTML and Node.js CLI work independently of the skill. [Download the converter](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/catalog-v1.0.0) · [Try the example](catalog-prep/examples/shopify-products.csv)
+
 ## Try a real decision with fictional data
 
 A mug supplier quotes USD 56 per six-unit case, a USD 70 delivery fee and free delivery from USD 500. They only ship even numbers of cases. At ten cases the price drops to USD 50.40 for every case.

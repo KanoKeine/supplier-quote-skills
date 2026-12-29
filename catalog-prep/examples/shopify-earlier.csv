@@ -1,0 +1,5 @@
+Handle,Variant SKU,Cost per item,Variant Price,Title,Image Src,Image Position
+cup-01,0018,6.00,10,Travel cup,https://example.invalid/cup.jpg,1
+cup-01,,,,,https://example.invalid/side.jpg,2
+mug-02,MUG-02,8.40,14,Enamel mug,,
+bag-19,BAG-19,12,21,Day bag,,

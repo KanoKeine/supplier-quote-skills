@@ -1,0 +1,12 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs'),crypto=require('node:crypto');
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replace(/\r\n?/g,'\n');
+const hash=s=>crypto.createHash('sha256').update(s).digest('base64');
+const sample=Object.fromEntries(['shopify-products','woo-products'].map(k=>[k,read('examples/'+k+'.csv')]));
+const css=read('src/style.css');
+const code=[read('src/catalog.js'),read('src/words.js'),'const Samples='+JSON.stringify(sample).replaceAll('<','\\u003c')+';',read('src/app.js')].join('\n');
+if (/<\/script/i.test(code)||/<\/style/i.test(css)) throw Error('Inline delimiter');
+const result=read('src/index.tpl').replace('<html',()=>"<!--\n"+read('LICENSE')+"-->\n<html").replace('__SCRIPT_DIGEST__',hash(code)).replace('__CSS_DIGEST__',hash(css)).replace('__STYLES__',()=>css).replace('__SCRIPT__',()=>code);
+const out=path.join(__dirname,'Store-Catalog-Prep.html');
+fs.writeFileSync(out,result);
+console.log('Store-Catalog-Prep.html',Buffer.byteLength(result),'bytes');

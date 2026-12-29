@@ -4,6 +4,10 @@
 
 [下载离线包](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/v1.0.0) · [报价示例](../examples/supplier-quotes.csv) · [字段与计算说明](../skills/compare-supplier-quotes/references/quotes.md)
 
+## 先整理网店商品表
+
+可用 [Store Catalog Prep 免费整理工具](../catalog-prep/docs/zh-CN.md) 检查 Shopify 或 WooCommerce 导出表。先识别缺失成本、重复编号和促销价，再导出能与供应商报价对照的五列表。[下载离线工具](https://github.com/KanoKeine/supplier-quote-skills/releases/tag/catalog-v1.0.0)
+
 ## 直接试算
 
 解压后在最外层文件夹中执行。只需要 Python 3.10 或更新版本，不需要安装第三方库。第一条比较每个商品的独立采购支出，第二条要求每个商品最多多买 4 件。
